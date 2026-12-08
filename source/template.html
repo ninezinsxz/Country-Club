@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="it" class="{{HTMLCLASS}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Country Club Pontremoli — La discoteca storica dal 1989</title>
+<meta name="description" content="Dal 1989 il Country Club è la discoteca storica della città di Pontremoli. Eventi, serate, info e ingresso.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+@property --accent{syntax:'<color>';inherits:true;initial-value:#ff3b4e}
+@property --tint{syntax:'<color>';inherits:true;initial-value:#6a0f18}
+:root{--bg:#0b0809;--ink:#f6f1ea;--muted:rgba(246,241,234,.64);--line:rgba(255,255,255,.13);--mx:60vw;--my:30vh}
+body[data-theme=natale]{--accent:#ff3b4e;--tint:#6a0f18}
+body[data-theme=halloween]{--accent:#ff7a1a;--tint:#2b1242}
+body[data-theme=fluo]{--accent:#3dff9a;--tint:#1e0b40}
+body[data-theme=schiuma]{--accent:#53dcff;--tint:#06304e}
+body[data-theme=medieval]{--accent:#ffcc33;--tint:#3d0d1e}
+body[data-theme=estate]{--accent:#ff2d8a;--tint:#300722}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;transition:--accent .9s ease,--tint .9s ease}
+body.has-cursor,body.has-cursor *{cursor:none!important}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:12px}
+.site{position:relative;container-type:inline-size;container-name:site;overflow:hidden;overflow:clip;isolation:isolate}
+.wrap{width:min(1200px,calc(100% - 64px));margin-inline:auto}
+
+/* ---------- atmosphere ---------- */
+.bg-tint{position:fixed;inset:0;z-index:-3;background:radial-gradient(55% 45% at 80% 12%,var(--tint),transparent 72%),radial-gradient(45% 40% at 5% 70%,color-mix(in srgb,var(--tint) 75%,transparent),transparent 70%),radial-gradient(40% 35% at 70% 95%,color-mix(in srgb,var(--tint) 60%,transparent),transparent 70%),var(--bg)}
+.spot{position:fixed;inset:0;pointer-events:none;z-index:-2;background:radial-gradient(520px circle at var(--mx) var(--my),color-mix(in srgb,var(--accent) 14%,transparent),transparent 70%)}
+.grain{position:fixed;inset:-50%;pointer-events:none;z-index:90;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-1%,-2%)}}
+
+/* ---------- glass system ---------- */
+.glass{background:linear-gradient(135deg,rgba(255,255,255,.11),rgba(255,255,255,.025));border:1px solid rgba(255,255,255,.13);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 24px 60px -24px rgba(0,0,0,.7)}
+.btn-glass{--bx:50%;--by:50%;--tx:0px;--ty:0px;--s:1;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 26px;border-radius:999px;font-weight:600;font-size:15px;letter-spacing:.01em;color:#fff;isolation:isolate;overflow:hidden;white-space:nowrap;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(16px) saturate(170%);-webkit-backdrop-filter:blur(16px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -10px 18px rgba(0,0,0,.18),0 14px 34px -12px rgba(0,0,0,.7);transform:translate(var(--tx),var(--ty)) scale(var(--s));transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+.btn-glass::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background:radial-gradient(140px circle at var(--bx) var(--by),rgba(255,255,255,.5),transparent 62%);opacity:0;transition:opacity .35s}
+.btn-glass::after{content:"";position:absolute;left:8%;right:8%;top:1px;height:46%;border-radius:999px;background:linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,0));z-index:-1;pointer-events:none}
+.btn-glass:hover::before{opacity:1}
+.btn-glass:hover{border-color:rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -10px 18px rgba(0,0,0,.15),0 18px 44px -10px color-mix(in srgb,var(--accent) 55%,transparent)}
+.btn-glass:active{--s:.95}
+.btn-glass.primary{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 78%,transparent),color-mix(in srgb,var(--accent) 28%,transparent));border-color:color-mix(in srgb,var(--accent) 55%,#fff 30%)}
+.btn-glass.sm{padding:12px 20px;font-size:14px}
+.btn-glass .arr{display:inline-block;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.btn-glass:hover .arr{transform:translateX(5px)}
+.btn-glass svg{width:18px;height:18px}
+
+/* ---------- cursor ---------- */
+.cursor-dot,.cursor-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:120;border-radius:50%;display:none;will-change:transform}
+body.has-cursor .cursor-dot,body.has-cursor .cursor-ring{display:block}
+.cursor-dot{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--accent);box-shadow:0 0 16px var(--accent)}
+.cursor-ring{width:42px;height:42px;margin:-21px 0 0 -21px;border:1.5px solid rgba(255,255,255,.6);transition:width .4s cubic-bezier(.2,.8,.2,1),height .4s cubic-bezier(.2,.8,.2,1),margin .4s cubic-bezier(.2,.8,.2,1),background .3s,border-color .3s}
+.cursor-ring.hover{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(255,255,255,.08);border-color:color-mix(in srgb,var(--accent) 70%,#fff);backdrop-filter:blur(3px)}
+.cursor-ring.label{width:92px;height:92px;margin:-46px 0 0 -46px;background:color-mix(in srgb,var(--accent) 22%,rgba(255,255,255,.06));backdrop-filter:blur(8px)}
+.cursor-label{position:absolute;inset:0;display:grid;place-items:center;font:700 10.5px/1.1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;opacity:0;transition:opacity .25s}
+.cursor-ring.label .cursor-label{opacity:1}
+.heart{position:fixed;left:0;top:0;width:18px;height:18px;pointer-events:none;z-index:119;color:var(--accent)}
+.heart svg{width:100%;height:100%;filter:drop-shadow(0 0 6px currentColor)}
+
+/* ---------- preloader ---------- */
+.pre{position:fixed;inset:0;z-index:200;background:#0b0809;display:grid;place-items:center;transition:clip-path 1.1s cubic-bezier(.76,0,.24,1)}
+.pre.done{clip-path:inset(0 0 100% 0)}
+.pre-in{text-align:center}
+.pre-word{font-family:Anton,sans-serif;font-size:min(20vw,190px);line-height:.9}
+.pre-sub{font-family:'Permanent Marker',cursive;color:var(--accent);font-size:28px;transform:rotate(-4deg)}
+.zebra-text{background:repeating-linear-gradient(115deg,#f6f1ea 0 20px,#2a2225 20px 31px);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1.2px rgba(255,255,255,.55);animation:stripes 14s linear infinite}
+@keyframes stripes{to{background-position:-600px 0}}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:60;width:min(1200px,calc(100% - 32px));display:flex;align-items:center;justify-content:space-between;gap:16px;padding:9px 9px 9px 24px;border-radius:999px;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.nav.hide{transform:translate(-50%,-150%)}
+.logo{display:flex;flex-direction:column;align-items:center;line-height:.8}
+.logo-c{font-family:Anton,sans-serif;font-size:25px;letter-spacing:.07em}
+.logo-s{font-family:'Permanent Marker',cursive;font-size:13px;color:var(--accent);margin-top:2px}
+.links{position:relative;display:flex;gap:2px}
+.links a{position:relative;z-index:1;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:500;color:var(--muted);transition:color .3s}
+.links a:hover,.links a.active{color:#fff}
+.nav-pill{position:absolute;top:0;height:100%;border-radius:999px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.18);transition:left .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1),opacity .3s;opacity:0}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:130px 0 90px}
+.stripes-bg{position:absolute;inset:-10% -5%;width:110%;height:120%;z-index:-1;opacity:.9;pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:40px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:10px;padding:9px 16px 9px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.live-dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 60%,transparent);animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.title{margin-top:28px}
+.t-line{display:block;font-family:'Permanent Marker',cursive;font-size:30px;color:var(--accent);transform:rotate(-4deg);transform-origin:left;margin-bottom:4px}
+.t-big{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:clamp(86px,13.2cqi,196px);line-height:.84;letter-spacing:.005em}
+.t-big.split{background:none;-webkit-text-stroke:0;animation:none}
+.t-big.split .ch{display:inline-block;background:repeating-linear-gradient(115deg,#f6f1ea 0 20px,#2a2225 20px 31px);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1.2px rgba(255,255,255,.55);animation:stripes 14s linear infinite;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.t-big.split .ch:nth-child(odd){animation-direction:reverse}
+.t-script{display:block;font-family:'Permanent Marker',cursive;font-weight:400;font-size:clamp(26px,2.8cqi,38px);margin-top:14px}
+.lead{max-width:520px;color:var(--muted);font-size:18px;line-height:1.6;margin:22px 0 32px}
+.lead b{color:var(--ink);font-weight:600}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.countdown{display:inline-flex;align-items:stretch;gap:6px;margin-top:34px;padding:8px;border-radius:24px}
+.cd{min-width:76px;padding:12px 8px 10px;border-radius:17px;text-align:center;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.06)}
+.cd b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:38px;line-height:1;font-variant-numeric:tabular-nums}
+.cd b.tick{animation:tick .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes tick{from{transform:translateY(-30%);opacity:.2}}
+.cd span{display:block;margin-top:5px;font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.cd-label{align-self:center;padding:0 12px 0 14px;font-size:13px;line-height:1.35;color:var(--muted);max-width:132px}
+.cd-label b{color:var(--ink)}
+
+.zebra-wrap{position:relative;display:flex;flex-direction:column;align-items:center}
+.zebra-stage{position:relative;display:block;width:min(470px,100%);aspect-ratio:400/440;border-radius:50%}
+.zebra-stage .ring-text{position:absolute;inset:-9%;width:118%;height:118%;animation:spin 40s linear infinite;pointer-events:none}
+.ring-text text{font:700 11px Inter,sans-serif;letter-spacing:.12em;fill:rgba(246,241,234,.5)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.halo{position:absolute;inset:6% 2% 4%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 50%,transparent),transparent 64%);filter:blur(24px);animation:pulse 3.4s ease-in-out infinite;pointer-events:none}
+@keyframes pulse{50%{transform:scale(1.07);opacity:.75}}
+.zebra{position:relative;display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 34px 40px rgba(0,0,0,.55))}
+.zebra.bounce{animation:boing .75s cubic-bezier(.3,1.6,.5,1)}
+@keyframes boing{0%{transform:scale(1)}25%{transform:scale(1.07,.93)}55%{transform:scale(.96,1.05) translateY(-14px)}100%{transform:none}}
+.z-head{transform-origin:200px 430px;transition:transform .3s ease-out}
+.zebra .ear{transform-box:fill-box;transform-origin:50% 100%}
+.zebra-stage:hover .ear-l{animation:wigL .6s ease-in-out}
+.zebra-stage:hover .ear-r{animation:wigR .6s ease-in-out}
+@keyframes wigL{30%{transform:rotate(-14deg)}65%{transform:rotate(8deg)}}
+@keyframes wigR{30%{transform:rotate(14deg)}65%{transform:rotate(-8deg)}}
+.pupil{transition:transform .12s linear}
+.lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);transition:transform .09s ease-in}
+.zebra.blink .lid{transform:scaleY(1)}
+.zebra.sleep .lid{transform:scaleY(.62);transition:transform .9s ease}
+.zzz{opacity:0;transition:opacity .5s;font-family:'Permanent Marker',cursive;font-size:30px;fill:var(--accent)}
+.zebra.sleep .zzz{opacity:1;animation:floaty 2.2s ease-in-out infinite}
+.mouth{transform-box:fill-box;transform-origin:50% 0;transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+.zebra.laugh .mouth{transform:scale(1.12,1.5)}
+.lens{fill:var(--accent);fill-opacity:.34;stroke:var(--accent);stroke-width:7}
+.frame{stroke:var(--accent);fill:none;stroke-width:6;stroke-linecap:round}
+.cheek{fill:var(--accent);opacity:.28}
+.zebra [data-acc]{display:none}
+.zebra[data-outfit=natale] [data-acc=natale],.zebra[data-outfit=halloween] [data-acc=halloween],.zebra[data-outfit=fluo] [data-acc=fluo],.zebra[data-outfit=schiuma] [data-acc=schiuma],.zebra[data-outfit=medieval] [data-acc=medieval],.zebra[data-outfit=estate] [data-acc=estate]{display:inline}
+.zebra[data-outfit=fluo] .mane{fill:var(--accent)}
+.halo-ring{stroke:var(--accent)}
+.bub{animation:floaty 3s ease-in-out infinite}
+.bub:nth-child(2n){animation-delay:-1.2s}.bub:nth-child(3n){animation-delay:-2s}
+@keyframes floaty{50%{transform:translateY(-10px)}}
+.bubble{position:absolute;top:4%;left:-8%;z-index:3;padding:12px 16px;border-radius:20px 20px 20px 6px;font-weight:600;font-size:14px;max-width:230px;text-align:left;opacity:0;transform:translateY(10px) scale(.9);transform-origin:left bottom;transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.bubble.show{opacity:1;transform:none}
+.zebra-hint{margin-top:10px;font-family:'Permanent Marker',cursive;color:var(--accent);font-size:19px;transform:rotate(-3deg)}
+.scroll-cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.scroll-cue i{width:1px;height:42px;background:linear-gradient(var(--accent),transparent);animation:drip 1.8s ease-in-out infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* ---------- marquee ---------- */
+.marquee{position:relative;z-index:2;overflow:hidden;padding:18px 0;margin:10px 0 20px;transform:rotate(-2deg) scale(1.04);background:color-mix(in srgb,var(--accent) 88%,#000);color:#0b0809;box-shadow:0 20px 60px -20px color-mix(in srgb,var(--accent) 70%,transparent)}
+.marquee.alt{transform:rotate(1.6deg) scale(1.04);background:rgba(255,255,255,.06);color:var(--ink);backdrop-filter:blur(10px);margin-top:-46px;z-index:1;border-block:1px solid var(--line)}
+.m-skew{will-change:transform}
+.track{display:flex;gap:38px;width:max-content;animation:marq 34s linear infinite;font-family:Anton,sans-serif;font-size:34px;letter-spacing:.04em;white-space:nowrap;align-items:center}
+.marquee.alt .track{animation-direction:reverse;font-size:24px;animation-duration:40s}
+.track i{font-style:normal;font-family:'Permanent Marker',cursive;font-size:.8em}
+@keyframes marq{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+
+/* ---------- sections ---------- */
+.section{position:relative;padding:130px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:46px;flex-wrap:wrap}
+.eyebrow{display:inline-flex;gap:10px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.eyebrow::before{content:"";width:28px;height:2px;background:currentColor;border-radius:2px}
+h2{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(50px,6.6cqi,92px);line-height:.92;text-transform:uppercase}
+h2 em{display:block;margin-top:10px;font-family:'Permanent Marker',cursive;font-style:normal;text-transform:none;color:var(--accent);font-size:.6em;transform:rotate(-2deg);transform-origin:left}
+.sec-sub{max-width:420px;color:var(--muted);font-size:16px;line-height:1.6}
+.filters{display:flex;gap:4px;padding:6px;border-radius:999px}
+.chip{padding:10px 17px;border-radius:999px;font-size:13px;font-weight:600;color:var(--muted);transition:color .3s,background .3s,box-shadow .3s}
+.chip:hover{color:#fff}
+.chip.on{color:#0b0809;background:#f6f1ea;box-shadow:0 6px 20px -6px rgba(255,255,255,.5)}
+
+.feature{display:grid;grid-template-columns:1fr;border-radius:34px;overflow:hidden;margin-bottom:22px}
+.f-banner{position:relative;aspect-ratio:1170/512;background:#8a0f1c url({{BANNER}}) center/cover no-repeat}
+.f-banner::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(transparent,rgba(11,8,9,.55))}
+.f-copy{display:grid;grid-template-columns:1fr 1fr;gap:20px 48px;align-items:end;padding:36px 48px 44px}
+.f-b .f-meta{margin-top:0}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:8px 14px;border-radius:999px;background:color-mix(in srgb,var(--accent) 22%,transparent);border:1px solid color-mix(in srgb,var(--accent) 50%,transparent);font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.f-kicker{display:block;margin-top:24px;font-family:'Permanent Marker',cursive;color:var(--accent);font-size:26px}
+.f-date{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(64px,7.6cqi,112px);line-height:.9;text-transform:uppercase}
+.f-meta{list-style:none;display:grid;gap:12px;margin:26px 0 32px;color:var(--muted);font-size:15px}
+.f-meta li{display:flex;gap:12px;align-items:center}
+.f-meta svg{width:20px;height:20px;flex:none;color:var(--accent)}
+.f-meta b{color:var(--ink);font-weight:600}
+.f-visual{position:relative;min-height:440px;overflow:hidden;background:radial-gradient(90% 70% at 50% 35%,color-mix(in srgb,var(--accent) 70%,#2a0006),#14050a 78%)}
+.f-visual svg.fv{position:absolute;inset:0;width:100%;height:100%}
+.f-big{position:absolute;left:50%;top:50%;transform:translate(-50%,-56%);font-family:Anton,sans-serif;font-size:250px;line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.7);text-shadow:0 0 60px color-mix(in srgb,var(--accent) 60%,transparent)}
+.f-tag{position:absolute;left:50%;bottom:44px;transform:translateX(-50%) rotate(-4deg);font-family:'Permanent Marker',cursive;font-size:36px;white-space:nowrap}
+.snow{fill:#fff;animation:fall linear infinite}
+@keyframes fall{from{transform:translateY(-40px)}to{transform:translateY(480px)}}
+
+.events{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.ev{--c:#ff2d8a;--bx:50%;--by:50%;position:relative;border-radius:26px;overflow:hidden;min-height:330px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;background:linear-gradient(165deg,color-mix(in srgb,var(--c) 42%,#140c0f),#0f0a0c 72%);border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .4s}
+.ev::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 14px,transparent 14px 32px);mask:linear-gradient(transparent 20%,#000 75%);-webkit-mask:linear-gradient(transparent 20%,#000 75%);pointer-events:none}
+.ev::after{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--bx) var(--by),rgba(255,255,255,.18),transparent 60%);opacity:0;transition:opacity .35s;pointer-events:none}
+.ev:hover::after{opacity:1}
+.ev:hover{border-color:color-mix(in srgb,var(--c) 60%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 30px 60px -24px color-mix(in srgb,var(--c) 70%,transparent)}
+.ev.hide{display:none}
+.ev-top{position:relative;display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.ev-top .pill{padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#fff}
+.ev-top .pill.next{background:var(--c);color:#0b0809;border-color:transparent}
+.ev-mid{position:relative}
+.ev-date{font-family:'Permanent Marker',cursive;font-size:40px;line-height:1;color:var(--c);text-shadow:0 0 34px color-mix(in srgb,var(--c) 70%,transparent)}
+.ev-name{margin-top:10px;font-family:Anton,sans-serif;font-weight:400;font-size:28px;line-height:1;text-transform:uppercase}
+.ev-meta{margin-top:10px;font-size:13px;line-height:1.5;color:var(--muted)}
+.ev-more{position:relative;margin-top:18px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;opacity:.55;transition:opacity .3s,gap .3s}
+.ev:hover .ev-more{opacity:1;gap:12px}
+.ev-more .dot{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
+
+/* ---------- wardrobe ---------- */
+.ward{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.ward-stage{position:relative;border-radius:40px;aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden}
+.ward-stage::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 60%,rgba(255,255,255,.045) 0 6deg,transparent 6deg 14deg);animation:spin 60s linear infinite}
+.ward-stage .zebra-stage{width:76%}
+.ward-name{position:absolute;left:28px;top:26px;font-family:'Permanent Marker',cursive;font-size:22px;color:var(--accent)}
+.ward-floor{position:absolute;left:28px;bottom:24px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.outfits{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
+.outfit{--c:#fff;display:flex;align-items:center;gap:14px;padding:14px;border-radius:22px;text-align:left;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,background .3s}
+.outfit:hover{transform:translateY(-3px)}
+.outfit .sw{position:relative;width:46px;height:46px;flex:none;border-radius:14px;background:var(--c);box-shadow:0 0 26px -4px var(--c),inset 0 1px 0 rgba(255,255,255,.55);overflow:hidden}
+.outfit .sw::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(0,0,0,.28) 0 5px,transparent 5px 11px)}
+.outfit b{display:block;font-weight:700;font-size:15px}
+.outfit small{display:block;margin-top:2px;color:var(--muted);font-size:12.5px}
+.outfit.on{border-color:color-mix(in srgb,var(--c) 70%,#fff 10%);background:linear-gradient(135deg,color-mix(in srgb,var(--c) 26%,transparent),rgba(255,255,255,.03))}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.stat{padding:18px 16px;border-radius:22px}
+.stat b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:34px;line-height:1}
+.stat span{display:block;margin-top:6px;font-size:12px;color:var(--muted)}
+
+/* ---------- gallery ---------- */
+.gallery{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;padding:10px max(32px,calc((100% - 1200px)/2)) 40px;user-select:none}
+.gallery::-webkit-scrollbar{display:none}
+.gallery.drag{cursor:grabbing}
+.tile{--c:#ff2d8a;position:relative;flex:0 0 300px;height:400px;border-radius:28px;overflow:hidden;border:1px solid rgba(255,255,255,.1)}
+.tile:nth-child(even){height:340px;margin-top:60px}
+.tile .ph{position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 30%,color-mix(in srgb,var(--c) 75%,#000),#0c0809 85%);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.tile .ph::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.06) 0 16px,transparent 16px 36px)}
+.tile .ph::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.25) 0 2px,transparent 3px) 0 0/46px 46px,radial-gradient(circle at 70% 60%,rgba(255,255,255,.18) 0 1.5px,transparent 2.5px) 0 0/34px 34px;opacity:.6}
+.tile:hover .ph{transform:scale(1.08) rotate(.6deg)}
+.tile.has-photo .ph{background-size:cover;background-position:center}
+.tile.has-photo .ph::before,.tile.has-photo .ph::after{display:none}
+.tile.has-photo::after{content:"";position:absolute;inset:45% 0 0 0;background:linear-gradient(transparent,rgba(8,5,6,.75));pointer-events:none}
+.tile.has-photo figcaption{z-index:1}
+.tile .cam{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:54px;height:54px;opacity:.35}
+.tile figcaption{position:absolute;left:12px;right:12px;bottom:12px;padding:14px 16px;border-radius:20px;display:flex;justify-content:space-between;align-items:center;transform:translateY(8px);opacity:.92;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.tile:hover figcaption{transform:none;opacity:1}
+.tile figcaption b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:20px;text-transform:uppercase;letter-spacing:.02em}
+.tile figcaption span{font-size:12px;color:var(--muted)}
+.tile figcaption i{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#0b0809;font-style:normal;font-weight:800}
+.g-foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.g-hint{font-family:'Permanent Marker',cursive;color:var(--accent);font-size:20px}
+
+/* ---------- info ---------- */
+.info{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+.map{position:relative;border-radius:34px;min-height:470px;overflow:hidden}
+.map svg.roads{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;left:54%;top:44%;transform:translate(-50%,-100%)}
+.pin-ping{position:absolute;left:50%;bottom:-8px;width:80px;height:26px;margin-left:-40px;border-radius:50%;border:2px solid var(--accent);animation:pinp 2s ease-out infinite}
+@keyframes pinp{from{transform:scale(.3);opacity:1}to{transform:scale(1.6);opacity:0}}
+.map-card{position:absolute;left:18px;right:18px;bottom:18px;padding:20px 22px;border-radius:24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.map-card b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:24px;text-transform:uppercase}
+.map-card span{color:var(--muted);font-size:14px}
+.icards{display:grid;gap:18px}
+.icard{display:flex;gap:18px;padding:26px;border-radius:28px}
+.icard .ic{width:52px;height:52px;flex:none;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 20%,transparent);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);color:var(--accent)}
+.icard .ic svg{width:24px;height:24px}
+.icard h3{font-family:Anton,sans-serif;font-weight:400;font-size:26px;text-transform:uppercase;line-height:1}
+.icard p{margin-top:8px;color:var(--muted);font-size:15px;line-height:1.55}
+.icard p b{color:var(--ink)}
+.socials{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.policy{margin-top:22px;font-size:12.5px;color:var(--muted);text-align:center}
+
+/* ---------- footer ---------- */
+.foot{position:relative;padding:40px 0 140px;overflow:hidden}
+.foot-big{display:block;font-family:Anton,sans-serif;font-size:23.5cqi;line-height:.8;text-align:center;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.22);letter-spacing:.01em;transition:-webkit-text-stroke-color .4s;white-space:nowrap}
+.foot-big:hover{background:repeating-linear-gradient(115deg,#f6f1ea 0 20px,#2a2225 20px 31px);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;animation:stripes 8s linear infinite;-webkit-text-stroke-color:rgba(255,255,255,.6)}
+.foot-row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:40px;padding-top:26px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.foot-row nav{display:flex;gap:22px}
+.foot-row a:hover{color:#fff}
+
+/* ---------- misc ---------- */
+.mcta{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:55;padding:8px 8px 8px 20px;border-radius:999px;align-items:center;justify-content:space-between;gap:10px}
+.mcta b{display:block;font-size:14px}.mcta span{font-size:12px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:28px;z-index:130;padding:14px 22px;border-radius:999px;font-weight:600;font-size:14px;transform:translate(-50%,30px);opacity:0;transition:.45s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.rv{opacity:0;transform:translateY(46px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+
+/* ---------- nav extras ---------- */
+.nav-r{display:flex;align-items:center;gap:8px}
+.pts-chip{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;font-weight:700;font-size:13.5px;font-variant-numeric:tabular-nums;background:color-mix(in srgb,var(--accent) 22%,transparent);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent)}
+.pts-chip svg,.pass-btn svg{width:16px;height:16px}.pts-chip svg{color:var(--accent)}
+.pts-chip.bump{animation:bump .6s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bump{40%{transform:scale(1.2)}}
+.pcount{min-width:20px;height:20px;padding:0 6px;border-radius:999px;display:inline-grid;place-items:center;font-size:11px;font-weight:800;background:var(--accent);color:#0b0809}
+.pcount[hidden]{display:none}
+/* ---------- prenota ---------- */
+.pren{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:start}
+.pform{border-radius:32px;padding:26px;display:grid;gap:16px}
+.seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:5px;border-radius:20px}
+.seg button{position:relative;z-index:1;height:58px;border-radius:15px;font-size:13.5px;font-weight:700;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:color .3s}
+.seg button svg{width:18px;height:18px}.seg button.on{color:#fff}
+.seg .lg-drop{border-radius:15px;background:radial-gradient(120% 90% at 50% -10%,rgba(255,255,255,.35),transparent 60%),color-mix(in srgb,var(--accent) 70%,transparent)}
+.seg-desc{font-size:14px;color:var(--muted);line-height:1.5;min-height:42px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field.full{grid-column:1/-1}
+.field label{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--muted);margin:0 0 7px 4px}
+.field input,.field select,.field textarea{width:100%;min-height:54px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--ink);font:16px Inter,sans-serif;outline:none;transition:border-color .3s,background .3s;-webkit-appearance:none;appearance:none}
+.field select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 22px) 24px,calc(100% - 16px) 24px;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
+.field select option{background:#140c0f}
+.field textarea{min-height:84px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);background:rgba(255,255,255,.09)}
+.field.err input{border-color:#ff5a5a;animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.field .hint{display:none;font-size:12px;color:#ff8a8a;margin:6px 0 0 4px}.field.err .hint{display:block}
+.stepper{display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:5px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.stepper button{width:44px;height:44px;border-radius:13px;font-size:22px;font-weight:600;background:rgba(255,255,255,.08)}
+.stepper b{font-family:Anton,sans-serif;font-weight:400;font-size:28px}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;color:var(--muted);line-height:1.5;cursor:pointer}
+.check input{width:22px;height:22px;flex:none;accent-color:var(--accent);margin-top:1px}
+.btn-glass.block{width:100%;min-height:58px;font-size:16px}
+.pside{position:sticky;top:110px;display:grid;gap:14px}
+.pside-l{display:flex;justify-content:space-between;align-items:baseline}.pside-l small{color:var(--muted);font-size:12px}
+.psteps{border-radius:24px;padding:18px;display:grid;gap:12px}
+.psteps div{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.45}
+.psteps i{width:26px;height:26px;flex:none;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px;background:var(--accent);color:#0b0809}
+/* ---------- pass card ---------- */
+.pass{position:relative;border-radius:28px;overflow:hidden;background:#f6f1ea;color:#0b0809;box-shadow:0 30px 60px -24px color-mix(in srgb,var(--accent) 60%,transparent);margin-bottom:16px}
+.pass-top{position:relative;padding:20px 20px 22px;color:#fff;background:radial-gradient(120% 120% at 100% 0%,var(--accent),color-mix(in srgb,var(--accent) 35%,#120306) 75%);overflow:hidden}
+.pass-top::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(0,0,0,.2) 0 14px,transparent 14px 32px);-webkit-mask:linear-gradient(90deg,transparent 35%,#000);mask:linear-gradient(90deg,transparent 35%,#000)}
+.pass-top>*{position:relative}
+.pass-row{display:flex;justify-content:space-between;align-items:flex-start}
+.pass .logo-c{font-size:22px}.pass .logo-s{color:#fff}
+.pass-ev{font-family:Anton,sans-serif;font-size:30px;line-height:1;text-transform:uppercase;margin-top:14px}
+.pass-dt{font-family:'Permanent Marker',cursive;font-size:18px;margin-top:4px}
+.pass-st{display:inline-flex;padding:5px 10px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.25)}
+.perf{position:relative;height:0;border-top:2px dashed rgba(0,0,0,.18);margin:0 18px}
+.perf::before,.perf::after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:var(--notch,#0b0809)}
+.perf::before{left:-31px}.perf::after{right:-31px}
+.pass-bot{display:grid;grid-template-columns:auto 1fr;gap:16px;padding:20px;align-items:center}
+.qr{width:128px;height:128px;padding:8px;border-radius:16px;background:#fff;border:1px solid rgba(0,0,0,.08)}
+.qr svg{display:block;width:100%;height:100%}
+.qr.ph{display:grid;place-items:center;font-size:12px;font-weight:700;color:rgba(0,0,0,.35);text-align:center}
+.pass-kv{display:grid;gap:8px}
+.pass-kv small{display:block;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(0,0,0,.45)}
+.pass-kv b{font-size:15px;word-break:break-word}
+.pass-code{font-family:ui-monospace,Menlo,monospace;letter-spacing:.08em}
+.pass-act{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px 16px}
+.pass-act button,.pass-act a{display:flex;align-items:center;justify-content:center;gap:7px;min-height:42px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(0,0,0,.06);border:1px solid rgba(0,0,0,.1);color:#0b0809}
+.pass-act svg{width:16px;height:16px}
+.pass-act .del{grid-column:span 2;background:none;border:0;color:#a11;min-height:34px}
+.pass.draft{opacity:.96}
+/* ---------- drawer ---------- */
+.drawer-bg{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .35s}
+.drawer-bg.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;z-index:81;top:12px;right:12px;bottom:12px;width:min(420px,calc(100% - 24px));border-radius:30px;padding:20px;overflow-y:auto;background:linear-gradient(180deg,rgba(40,24,28,.96),rgba(14,9,11,.98));border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 80px -20px rgba(0,0,0,.8);transform:translateX(110%);transition:transform .5s cubic-bezier(.2,.8,.2,1);--notch:#1d1215;scrollbar-width:none}
+.drawer.show{transform:none}
+.dr-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px}
+.dr-head h3{font-family:Anton,sans-serif;font-weight:400;font-size:28px;text-transform:uppercase;margin-top:6px}
+.dr-x{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:18px;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.dr-empty{text-align:center;padding:30px 10px;color:var(--muted);line-height:1.5}
+.dr-empty b{display:block;color:var(--ink);font-family:Anton,sans-serif;font-weight:400;font-size:24px;text-transform:uppercase;margin-bottom:8px}
+.dr-note{font-size:12px;color:var(--muted);text-align:center;line-height:1.5;margin-top:6px}
+/* ---------- level + game card ---------- */
+.zplus{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.lvl,.gcard{border-radius:22px;padding:16px 18px}
+.lvl-top{display:flex;justify-content:space-between;align-items:flex-end}
+.lvl-top b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:24px;text-transform:uppercase;line-height:1.1}
+.lvl .lvpts{font-size:20px}
+.bar{height:10px;border-radius:999px;background:rgba(255,255,255,.08);margin:10px 0 7px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:inherit;background:repeating-linear-gradient(115deg,var(--accent) 0 10px,color-mix(in srgb,var(--accent) 70%,#fff) 10px 16px);box-shadow:0 0 14px var(--accent);transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.lvl small,.gcard small{font-size:12px;color:var(--muted)}
+.gcard{display:flex;align-items:center;gap:12px}
+.gcard .gi{width:48px;height:48px;flex:none;border-radius:14px;display:grid;place-items:center;background:rgba(0,0,0,.3)}
+.gcard .gi svg{width:26px;height:26px;color:var(--accent);filter:drop-shadow(0 0 8px var(--accent))}
+.gcard b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:20px;text-transform:uppercase}
+.gcard .btn-glass{margin-left:auto}
+.outfit{position:relative}
+.outfit.locked{opacity:.55}.outfit.locked .sw{filter:grayscale(1)}
+.outfit .lock{position:absolute;top:10px;right:10px;width:16px;height:16px;color:var(--muted)}
+/* ---------- game ---------- */
+.game{position:fixed;inset:0;z-index:150;background:#06040a;display:none}
+.game.show{display:block}
+.game canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.hud{position:absolute;left:16px;right:16px;top:16px;display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:620px;margin:0 auto}
+.pillh{padding:9px 14px;border-radius:999px;font-weight:800;font-size:14px;font-variant-numeric:tabular-nums}
+.gx{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:18px}
+.g-panel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,calc(100% - 40px));padding:28px 24px;border-radius:30px;text-align:center}
+.g-panel h3{font-family:Anton,sans-serif;font-weight:400;font-size:42px;text-transform:uppercase;line-height:1;margin-top:6px}
+.g-panel p{color:var(--muted);font-size:14px;line-height:1.5;margin:12px 0 18px}
+.g-legend{display:flex;justify-content:center;gap:16px;font-size:12.5px;font-weight:600;margin-bottom:18px}
+.g-big{font-family:Anton,sans-serif;font-size:66px;line-height:1;color:var(--accent);text-shadow:0 0 30px var(--accent)}
+.g-stack{display:grid;gap:10px}
+/* ---------- faq ---------- */
+.faq-w{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:start}
+.faq{display:grid;gap:12px}
+.faq details{border-radius:22px;padding:0 22px;transition:background .3s}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-weight:700;font-size:16px;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:500;background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--accent);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--muted);line-height:1.6;padding:0 0 20px;font-size:15px}
+.mcta-r{display:flex;gap:8px;align-items:center}
+.mcta-r .btn-glass svg{width:18px;height:18px}
+.smodal{position:fixed;inset:0;z-index:160;display:none;place-items:center;padding:16px;background:rgba(0,0,0,.7);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.smodal.show{display:grid}
+.smodal-in{width:min(380px,100%);max-height:100%;overflow:auto;border-radius:28px;padding:16px;display:grid;gap:14px;background:linear-gradient(180deg,rgba(40,24,28,.97),rgba(14,9,11,.98))!important}
+.smodal-in img{width:100%;max-height:56vh;object-fit:contain;border-radius:18px;-webkit-touch-callout:default}
+.s-hint{font-size:12px;color:var(--muted);text-align:center;line-height:1.5}
+/* ---------- responsive (container queries) ---------- */
+@container site (max-width:1020px){
+  .hero-grid{grid-template-columns:1fr}
+  .zebra-wrap{order:-1}
+  .zebra-stage{width:min(360px,78%)}
+  .events{grid-template-columns:repeat(2,1fr)}
+  .feature,.ward,.info{grid-template-columns:1fr}
+  .f-copy{grid-template-columns:1fr;align-items:start}
+  .links{display:none}
+  .pren,.faq-w{grid-template-columns:1fr}
+  .pside{position:static}
+  .zplus{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@container site (max-width:620px){
+  .wrap{width:calc(100% - 36px)}
+  .hero{padding:104px 0 70px;min-height:auto}
+  .hero-grid{gap:10px}
+  .zebra-stage{width:76%}
+  .bubble{left:-4%;font-size:13px}
+  .t-big{font-size:27cqi}
+  .t-line{font-size:24px}
+  .lead{font-size:16px;margin:18px 0 26px}
+  .cta-row .btn-glass{flex:1 1 100%}
+  .countdown{display:grid;grid-template-columns:repeat(4,1fr);width:100%}
+  .cd{min-width:0}.cd b{font-size:30px}
+  .cd-label{display:none}
+  .section{padding:60px 0}
+  #galleria{padding-bottom:50px!important}
+  .sec-head{margin-bottom:30px}
+  .filters{width:100%;overflow-x:auto}
+  .chip{white-space:nowrap}
+  .f-copy{padding:24px 22px 26px}
+  .f-banner{aspect-ratio:16/10;background-size:auto 100%}
+  .events{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-18px;padding:4px 18px 10px;scrollbar-width:none}
+  .events::-webkit-scrollbar{display:none}
+  .ev{flex:0 0 78%;scroll-snap-align:start}
+  .ev{min-height:250px}
+  .outfits{grid-template-columns:1fr 1fr}
+  .outfit{padding:12px;gap:10px}.outfit .sw{width:38px;height:38px}
+  .outfit small{display:none}
+  .tile{flex-basis:240px;height:320px}.tile:nth-child(even){height:280px;margin-top:40px}
+  .map{min-height:380px}
+  .nav{padding-left:18px}
+  .nav .btn-glass{padding:11px 16px;font-size:13px}
+  .marquee .track{font-size:26px}
+  .mcta{display:flex}
+  .fgrid{grid-template-columns:1fr}
+  .pform{padding:18px;border-radius:26px}
+  .pts-chip,.nav-cta{display:none}
+  .pass-btn .pb-l{display:none}
+  .pass-btn{padding:11px 14px}
+  .qr{width:112px;height:112px}
+  .foot{padding-bottom:120px}
+  .scroll-cue{display:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media (max-width:620px){.toast{bottom:104px;max-width:calc(100% - 32px);white-space:nowrap}}
+/* touch: scroll fluido, niente strati pesanti che spariscono durante lo scroll veloce */
+@media (hover:none),(pointer:coarse){
+  .grain{display:none!important}
+  .glass,.btn-glass,.marquee.alt,.cd{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .glass{background:radial-gradient(120% 80% at 50% -20%,rgba(255,255,255,.12),transparent 60%),linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.04))}
+  .ring-text,.halo,.ward-stage::before,.snow,.zebra.sleep .zzz{animation:none!important}
+  .rv{transform:translateY(18px);transition-duration:.55s}
+  .ev:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.12);border-color:rgba(255,255,255,.1)}
+  .ev:hover::after{opacity:0}
+  .tile:hover .ph{transform:none}
+  .marquee,.marquee.alt{transform:none!important;box-shadow:none;contain:paint;margin:0}
+  .marquee.alt{display:none}
+  .marquee .m-skew{transform:none!important}
+  .marquee .track{font-size:22px;gap:22px;animation-duration:22s;will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+  .marquee .track>:nth-child(n+7):nth-child(-n+12),.marquee .track>:nth-child(n+19){display:none}
+  .glass.nav,.glass.mcta,.lg.lg.nav,.lg.lg.mcta,.lg.lg.nav.scrolled{background:radial-gradient(130% 90% at 50% -20%,rgba(255,255,255,.2),transparent 55%),linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02))!important;-webkit-backdrop-filter:blur(5px) saturate(190%) brightness(1.04)!important;backdrop-filter:blur(5px) saturate(190%) brightness(1.04)!important}
+  .nav .logo,.mcta b,.mcta span{text-shadow:0 1px 8px rgba(0,0,0,.65)}
+  .tile figcaption{background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.03));-webkit-backdrop-filter:blur(4px) saturate(180%)!important;backdrop-filter:blur(4px) saturate(180%)!important;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+}
+html,body{overscroll-behavior-y:none}
+
+/* ---------- capture (Figma export) ---------- */
+html.capture *,html.capture *::before,html.capture *::after{animation:none!important;transition:none!important}
+html.capture .pre,html.capture .grain,html.capture .cursor-dot,html.capture .cursor-ring,html.capture .toast{display:none!important}
+html.capture .rv{opacity:1;transform:none}
+html.capture .nav,html.capture .bg-tint,html.capture .spot,html.capture .mcta{position:absolute}
+html.capture .bubble{opacity:1;transform:none}
+html.capture .site{width:1440px}
+html.capture .hero{min-height:960px}
+html.capture.m .site{width:390px}
+html.capture.m .hero{min-height:0}
+html.capture.m .mcta{position:absolute;top:auto;bottom:16px}
+html.capture.m .marquee,html.capture.m .marquee.alt{transform:none}
+</style>
+</head>
+<body data-theme="natale">
+<div class="pre" aria-hidden="true"><div class="pre-in"><div class="pre-word zebra-text">COUNTRY</div><div class="pre-sub">dal 1989</div></div></div>
+<div class="cursor-ring"><span class="cursor-label"></span></div><div class="cursor-dot"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="drawer-bg" id="dbg"></div>
+<aside class="drawer" id="drawer" aria-label="Il tuo pass" aria-hidden="true"><div class="dr-head"><div><span class="eyebrow" style="margin:0">Il tuo pass</span><h3>Mostralo all’ingresso</h3></div><button class="dr-x" data-close-drawer aria-label="Chiudi" data-cursor="Chiudi">✕</button></div><div id="dr-body"></div></aside>
+<div class="game" id="game"><canvas id="cv"></canvas><div class="hud"><span class="pillh glass" id="g-score">0</span><span class="pillh glass" id="g-lives">♥♥♥</span><span class="pillh glass" id="g-time">45s</span><button class="gx glass" id="g-x" aria-label="Chiudi">✕</button></div><div class="g-panel glass" id="g-panel"></div></div>
+<div class="smodal" id="smodal" aria-hidden="true"><div class="smodal-in glass"><img id="simg" alt="La tua story Io ci sarò"><div class="g-stack"><button class="btn-glass primary block" id="s-share">{{I_IG}} Condividi</button><a class="btn-glass block" id="s-dl" download="country-story.png">Scarica immagine</a><button class="btn-glass block" id="s-x">Chiudi</button></div><p class="s-hint">Su iPhone puoi anche tenere premuto sull’immagine → “Salva in Foto”.</p></div></div>
+<div class="toast glass" role="status" aria-live="polite"></div>
+
+<div class="site">
+<div class="bg-tint" aria-hidden="true"></div><div class="spot" aria-hidden="true"></div>
+
+<header class="nav glass">
+  <a class="logo" href="#top" data-cursor="Home" aria-label="Country Club — home"><span class="logo-c">COUNTRY</span><span class="logo-s">club</span></a>
+  <nav class="links" aria-label="Principale"><span class="nav-pill lg-drop"></span><a href="#eventi">Eventi</a><a href="#prenota">Prenota</a><a href="#zebra">La Zebra</a><a href="#galleria">Galleria</a><a href="#faq">FAQ</a><a href="#info">Info</a></nav>
+  <div class="nav-r"><button class="pts-chip" data-goto="zebra" data-cursor="Punti" aria-label="I tuoi punti">{{I_STAR}}<span id="ptsv">0</span></button><button class="btn-glass sm pass-btn" data-open-pass data-cursor="Pass" aria-label="Il tuo pass">{{I_QR}}<span class="pb-l">Pass</span><span class="pcount" id="pcount" hidden>0</span></button><a class="btn-glass primary sm magnetic nav-cta" href="#prenota" data-cursor="Prenota">Prenota tavolo <span class="arr">→</span></a></div>
+</header>
+
+<main>
+<section class="hero" id="top">
+  {{STRIPES}}
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="kicker glass rv"><span class="live-dot"></span>Prossima serata · Sabato 19 Dicembre</div>
+      <h1 class="title rv"><span class="t-line">Dal 1989</span><span class="t-big zebra-text" data-split>COUNTRY</span><span class="t-script">la notte di Pontremoli</span></h1>
+      <p class="lead rv">La <b>discoteca storica</b> della città di Pontremoli. Tutte le estati sono firmate <b>#discocountry</b> — e quest’inverno si balla sotto l’albero.</p>
+      <div class="cta-row rv">
+        <a class="btn-glass primary magnetic" href="#eventi" data-cursor="Ci sto">Christmas Party · 19.12 <span class="arr">→</span></a>
+        <a class="btn-glass magnetic" href="#zebra" data-cursor="Vesti">Vesti la Zebra</a>
+      </div>
+      <div class="countdown glass rv" aria-label="Conto alla rovescia al Christmas Party">
+        <div class="cd"><b data-cd="d">{{CD_D}}</b><span>giorni</span></div>
+        <div class="cd"><b data-cd="h">{{CD_H}}</b><span>ore</span></div>
+        <div class="cd"><b data-cd="m">{{CD_M}}</b><span>min</span></div>
+        <div class="cd"><b data-cd="s">{{CD_S}}</b><span>sec</span></div>
+        <div class="cd-label">al <b>Christmas Party</b>. Open doors 23:30</div>
+      </div>
+    </div>
+    <div class="zebra-wrap rv">
+      <button class="zebra-stage" type="button" data-cursor="Cliccami" aria-label="Fai ridere la zebra">
+        <svg class="ring-text" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="rp" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs><text><textPath href="#rp" textLength="548" lengthAdjust="spacing">DAL 1989 ✦ COUNTRY CLUB ✦ PONTREMOLI ✦ #DISCOCOUNTRY ✦ </textPath></text></svg>
+        <span class="halo"></span>
+        {{ZH}}
+        <span class="bubble glass">Ci vediamo sabato 19! ✦</span>
+      </button>
+      <div class="zebra-hint">clicca la zebra ✦</div>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>scroll</span><i></i></div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="m-skew"><div class="track">{{MARQ1}}</div></div></div>
+<div class="marquee alt" aria-hidden="true" hidden><div class="track">{{MARQ2}}</div></div>
+
+<section class="section" id="eventi">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv"><span class="eyebrow">01 — Eventi</span><h2>Le serate<em>firmate Country</em></h2></div>
+      <div class="filters glass rv has-drop" role="tablist" aria-label="Filtra eventi"><span class="lg-drop" id="fdrop"></span>
+        <button class="chip on" data-f="all" data-cursor="Tutti">Tutti</button>
+        <button class="chip" data-f="next" data-cursor="Filtra">In arrivo</button>
+        <button class="chip" data-f="autunno" data-cursor="Filtra">Inverno</button>
+        <button class="chip" data-f="estate" data-cursor="Filtra">Estate 2026</button>
+      </div>
+    </div>
+
+    <article class="feature glass rv">
+      <div class="f-banner" role="img" aria-label="Locandina ufficiale: Christmas Party, sabato 19 dicembre"></div>
+      <div class="f-copy">
+        <div class="f-a"><span class="badge"><span class="live-dot"></span>In arrivo</span>
+        <span class="f-kicker">Sabato</span>
+        <div class="f-date">19 Dicembre</div>
+        <div class="f-kicker" style="margin-top:6px">✦ Christmas Party ✦</div></div>
+        <div class="f-b"><ul class="f-meta">
+          <li>{{I_CLOCK}}<span><b>Open doors 23:30</b> · fino a tardi</span></li>
+          <li>{{I_TICKET}}<span><b>Ingresso con consumazione 10€</b> · nessun biglietto invito necessario</span></li>
+          <li>{{I_PIN}}<span>Via Veterani dello Sport, 54027 Pontremoli (MS)</span></li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn-glass primary magnetic" href="#prenota" data-pick-type="tavolo" data-cursor="Prenota">Prenota un tavolo <span class="arr">→</span></a>
+          <button class="btn-glass magnetic" data-ics data-cursor="Salva">{{I_CAL}} Calendario</button>
+          <button class="btn-glass magnetic" data-share data-cursor="Invita">{{I_SHARE}} Invita</button>
+          <button class="btn-glass magnetic" data-story data-cursor="Story">{{I_IG}} Story “Io ci sarò”</button>
+        </div></div>
+      </div>
+    </article>
+
+    <div class="events">{{EVENTS}}</div>
+  </div>
+</section>
+
+<section class="section" id="prenota">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="rv"><span class="eyebrow">02 — Prenota</span><h2>Lista, tavolo<br>o compleanno<em>il tuo pass in 30 secondi</em></h2></div>
+      <p class="sec-sub rv">Compila, ricevi il pass con QR e invialo al club in DM: ti confermano lì. +50 punti zebra per ogni richiesta.</p>
+    </div>
+    <div class="pren">
+      <form class="pform glass rv" id="pform" novalidate>
+        <div class="seg glass has-drop" id="seg"><span class="lg-drop" id="segdrop"></span>
+          <button type="button" class="on" data-type="lista" data-cursor="Lista">{{I_LIST}}Lista</button>
+          <button type="button" data-type="tavolo" data-cursor="Tavolo">{{I_TABLE}}Tavolo</button>
+          <button type="button" data-type="compleanno" data-cursor="Festa">{{I_CAKE}}Compleanno</button>
+        </div>
+        <p class="seg-desc" id="segdesc"></p>
+        <div class="fgrid">
+          <div class="field"><label for="f-ev">Serata</label><select id="f-ev"></select></div>
+          <div class="field"><label>Persone</label><div class="stepper"><button type="button" data-step="-1" aria-label="Meno">−</button><b id="f-pp">2</b><button type="button" data-step="1" aria-label="Più">+</button></div></div>
+          <div class="field"><label for="f-name">Nome e cognome</label><input id="f-name" autocomplete="name" placeholder="Es. Giulia Rossi"><div class="hint">Scrivi nome e cognome</div></div>
+          <div class="field"><label for="f-tel">Telefono</label><input id="f-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+39 333 123 4567"><div class="hint">Numero non valido</div></div>
+          <div class="field full" id="f-bday-w" hidden><label for="f-bday">Chi festeggia?</label><input id="f-bday" placeholder="Nome del festeggiato"><div class="hint">Dicci chi festeggia</div></div>
+          <div class="field full"><label for="f-note">Note (facoltativo)</label><textarea id="f-note" placeholder="Orario di arrivo, richieste…"></textarea></div>
+        </div>
+        <label class="check"><input type="checkbox" id="f-ok"><span>Ho letto: ingresso con consumazione 10€. La direzione si riserva il diritto d’ingresso.</span></label>
+        <button class="btn-glass primary block" type="submit" data-cursor="Crea">Crea il mio pass <span class="arr">→</span></button>
+      </form>
+      <div class="pside rv">
+        <div class="pside-l"><span class="eyebrow" style="margin:0">Anteprima live</span><small>si aggiorna mentre scrivi</small></div>
+        <div id="pdraft"></div>
+        <div class="psteps glass">
+          <div><i>1</i><span>Crea il pass qui accanto.</span></div>
+          <div><i>2</i><span>Invia il riepilogo in DM a <b>@country_club_pontremoli</b>.</span></div>
+          <div><i>3</i><span>Alla porta mostra il QR dal tuo telefono.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="zebra">
+  <div class="wrap ward">
+    <div class="ward-stage glass rv">
+      <span class="ward-name">Look: Natale</span>
+      <button class="zebra-stage" type="button" data-cursor="Solletico" aria-label="Fai ridere la zebra">
+        <span class="halo"></span>
+        {{ZW}}
+        <span class="bubble glass" style="opacity:0">Ehi!</span>
+      </button>
+      <span class="ward-floor">La mascotte ufficiale · dal 1989</span>
+    </div>
+    <div>
+      <div class="rv"><span class="eyebrow">03 — La mascotte</span><h2>Vesti<br>la Zebra<em>ogni serata ha il suo look</em></h2></div>
+      <p class="sec-sub rv" style="margin-top:22px">Scegli il tema: la zebra si cambia e tutto il sito cambia colore con lei. Ti segue con lo sguardo, ride se la tocchi e — se ti distrai troppo — si addormenta.</p>
+      <div class="outfits rv">{{OUTFITS}}</div>
+      <div class="stats rv">
+        <div class="stat glass"><b>1989</b><span>anno di nascita</span></div>
+        <div class="stat glass"><b>3.5K</b><span>follower su IG</span></div>
+        <div class="stat glass"><b>431</b><span>post e serate</span></div>
+        <div class="stat glass"><b>∞</b><span>estati firmate</span></div>
+      </div>
+      <div class="zplus rv">
+        <div class="lvl glass"><div class="lvl-top"><div><span class="eyebrow" style="margin:0">Il tuo livello</span><b id="lvname">Puledro</b></div><b class="lvpts" id="lvpts">0 pt</b></div><div class="bar"><i id="lvbar"></i></div><small id="lvnext"></small></div>
+        <div class="gcard glass"><span class="gi">{{I_HEART}}</span><span><b>Cuori in pista</b><small id="gbest">Gioca e sblocca i look · Record 0</small></span><button class="btn-glass primary sm" data-game data-cursor="Gioca">Gioca</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="galleria" style="padding-bottom:90px">
+  <div class="wrap sec-head">
+    <div class="rv"><span class="eyebrow">04 — Galleria</span><h2>Le vostre<em>notti al Country</em></h2></div>
+    <p class="sec-sub rv">Schiuma, fluo, palloncini e facce dipinte: trascina per scorrere le serate dell’estate 2026.</p>
+  </div>
+  <div class="gallery rv" data-cursor="Trascina">{{TILES}}</div>
+  <div class="wrap g-foot">
+    <span class="g-hint">← trascina →</span>
+    <a class="btn-glass magnetic" href="https://www.instagram.com/country_club_pontremoli/" target="_blank" rel="noopener" data-cursor="Apri">{{I_IG}} Tutte le foto su Instagram</a>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap faq-w">
+    <div class="rv"><span class="eyebrow">05 — FAQ</span><h2>Domande<br>frequenti<em>prima di venire</em></h2><p class="sec-sub" style="margin-top:20px">Non trovi la risposta? Scrivici in DM su Instagram.</p><a class="btn-glass magnetic" style="margin-top:22px" href="https://ig.me/m/country_club_pontremoli" target="_blank" rel="noopener" data-cursor="DM">{{I_IG}} Scrivici in DM</a></div>
+    <div class="faq">
+      <details class="glass rv" open><summary>Come funziona la lista?</summary><p>Crei il pass nella sezione Prenota, invii il riepilogo in DM e il club ti conferma. Alla porta mostri il QR.</p></details>
+      <details class="glass rv"><summary>Quanto costa entrare?</summary><p>Per il Christmas Party l’ingresso è con consumazione a 10€, senza biglietto invito. Per le altre serate fa fede la locandina pubblicata su Instagram.</p></details>
+      <details class="glass rv"><summary>A che ora aprite?</summary><p>Nelle serate evento le porte aprono alle 23:30.</p></details>
+      <details class="glass rv"><summary>Posso prenotare un tavolo o festeggiare un compleanno?</summary><p>Sì: scegli “Tavolo” o “Compleanno” in Prenota, indica quante persone siete e il club ti risponde in DM con disponibilità e condizioni.</p></details>
+      <details class="glass rv"><summary>Dove trovo le foto delle serate?</summary><p>Sul profilo Instagram @country_club_pontremoli, nella galleria qui sopra e nei link della bio.</p></details>
+      <details class="glass rv"><summary>A cosa servono i punti zebra?</summary><p>Li guadagni con le richieste e con il mini-game: sbloccano nuovi look per la zebra e i livelli del tuo profilo.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="info">
+  <div class="wrap">
+    <div class="sec-head"><div class="rv"><span class="eyebrow">06 — Info</span><h2>Come<br>arrivare<em>e come entrare</em></h2></div></div>
+    <div class="info">
+      <div class="map glass rv" data-cursor="Mappa">
+        {{MAP}}
+        <div class="pin">{{PIN}}<span class="pin-ping"></span></div>
+        <div class="map-card glass">
+          <div><b>Country Club</b><span>Via Veterani dello Sport · 54027 Pontremoli (MS)</span></div>
+          <a class="btn-glass primary sm magnetic" href="https://www.google.com/maps/search/?api=1&query=Country+Club+Via+Veterani+dello+Sport+Pontremoli" target="_blank" rel="noopener" data-cursor="Vai">Apri in Maps <span class="arr">→</span></a>
+        </div>
+      </div>
+      <div class="icards">
+        <div class="icard glass rv"><span class="ic">{{I_CLOCK}}</span><div><h3>Orari</h3><p><b>Open doors 23:30</b> nelle serate evento. Tutte le date sono sul nostro Instagram.</p></div></div>
+        <div class="icard glass rv"><span class="ic">{{I_TICKET}}</span><div><h3>Ingresso</h3><p><b>10€ con consumazione</b>. Le condizioni possono variare per serata: controlla sempre la locandina.</p></div></div>
+        <div class="icard glass rv"><span class="ic">{{I_MUSIC}}</span><div><h3>Contatti</h3><p>Tavoli, compleanni e info: scrivici in DM.</p>
+          <div class="socials">
+            <a class="btn-glass sm magnetic" href="https://www.instagram.com/country_club_pontremoli/" target="_blank" rel="noopener" data-cursor="IG">{{I_IG}} Instagram</a>
+            <a class="btn-glass sm magnetic" href="https://www.facebook.com/share/1JTw3PBCMG/" target="_blank" rel="noopener" data-cursor="FB">{{I_FB}} Facebook</a>
+          </div></div></div>
+      </div>
+    </div>
+    <p class="policy">La direzione si riserva il diritto d’ingresso.</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <span class="foot-big" data-cursor="Dal 1989">COUNTRY</span>
+  <div class="wrap foot-row">
+    <span>© 2026 Country Club · Pontremoli · #discocountry</span>
+    <nav><a href="#eventi">Eventi</a><a href="#zebra">La Zebra</a><a href="#galleria">Galleria</a><a href="#info">Info</a></nav>
+    <a href="#top" data-cursor="Su">Torna su ↑</a>
+  </div>
+</footer>
+
+<div class="mcta glass"><div><b>Christmas Party</b><span>Sab 19.12 · 23:30</span></div><div class="mcta-r"><button class="btn-glass sm" data-open-pass aria-label="Il tuo pass">{{I_QR}}<span class="pcount" id="pcount2" hidden>0</span></button><a class="btn-glass primary sm" href="#prenota">Prenota →</a></div></div>
+</div>
+
+<script>
+{{JS}}
+</script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+name: Build IPA
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ios/**'
+      - '.github/workflows/build-ipa.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: ios
+    env:
+      BUNDLE_ID: ${{ vars.BUNDLE_ID != '' && vars.BUNDLE_ID || 'it.countryclub.pontremoli' }}
+      EXPORT_METHOD: ${{ vars.EXPORT_METHOD != '' && vars.EXPORT_METHOD || 'app-store' }}
+      TEAM_ID: ${{ secrets.TEAM_ID }}
+      HAS_SIGNING: ${{ secrets.BUILD_CERTIFICATE_BASE64 != '' && secrets.BUILD_PROVISION_PROFILE_BASE64 != '' && secrets.TEAM_ID != '' }}
+      HAS_TESTFLIGHT: ${{ secrets.ASC_KEY_ID != '' && secrets.ASC_ISSUER_ID != '' && secrets.ASC_KEY_P8 != '' }}
+      BUILD_NUMBER: ${{ github.run_number }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tools
+        run: |
+          xcodebuild -version
+          brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      # ---------- 1) Unsigned IPA: install with Sideloadly / AltStore + free Apple ID ----------
+      - name: Build unsigned IPA
+        run: |
+          set -o pipefail
+          xcodebuild -project CountryClub.xcodeproj -scheme CountryClub -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            CURRENT_PROJECT_VERSION="$BUILD_NUMBER" build | tee build.log | grep -E "error:|warning: .*CountryClub|BUILD" || true
+          test -d build/Build/Products/Release-iphoneos/CountryClub.app || { tail -80 build.log; exit 1; }
+          mkdir -p out/Payload
+          cp -R build/Build/Products/Release-iphoneos/CountryClub.app out/Payload/
+          (cd out && zip -qry "CountryClub-unsigned-$BUILD_NUMBER.ipa" Payload && rm -rf Payload)
+          ls -la out
+
+      - name: Upload unsigned IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: CountryClub-unsigned-ipa
+          path: ios/out/*.ipa
+          retention-days: 30
+
+      # ---------- 2) Signed IPA: only when the Apple secrets are set ----------
+      - name: Install certificate and provisioning profile
+        if: env.HAS_SIGNING == 'true'
+        env:
+          BUILD_CERTIFICATE_BASE64: ${{ secrets.BUILD_CERTIFICATE_BASE64 }}
+          P12_PASSWORD: ${{ secrets.P12_PASSWORD }}
+          BUILD_PROVISION_PROFILE_BASE64: ${{ secrets.BUILD_PROVISION_PROFILE_BASE64 }}
+        run: |
+          KEYCHAIN_PASSWORD=$(openssl rand -hex 16)
+          CERT="$RUNNER_TEMP/cert.p12"; PP="$RUNNER_TEMP/profile.mobileprovision"; KC="$RUNNER_TEMP/build.keychain-db"
+          echo -n "$BUILD_CERTIFICATE_BASE64" | base64 --decode -o "$CERT"
+          echo -n "$BUILD_PROVISION_PROFILE_BASE64" | base64 --decode -o "$PP"
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$KC"
+          security set-keychain-settings -lut 21600 "$KC"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KC"
+          security import "$CERT" -P "$P12_PASSWORD" -A -t cert -f pkcs12 -k "$KC"
+          security set-key-partition-list -S apple-tool:,apple: -k "$KEYCHAIN_PASSWORD" "$KC"
+          security list-keychain -d user -s "$KC"
+          security cms -D -i "$PP" > "$RUNNER_TEMP/profile.plist"
+          PP_UUID=$(/usr/libexec/PlistBuddy -c "Print UUID" "$RUNNER_TEMP/profile.plist")
+          PP_NAME=$(/usr/libexec/PlistBuddy -c "Print Name" "$RUNNER_TEMP/profile.plist")
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
+          cp "$PP" "$HOME/Library/MobileDevice/Provisioning Profiles/$PP_UUID.mobileprovision"
+          echo "PP_NAME=$PP_NAME" >> "$GITHUB_ENV"
+          echo "KC=$KC" >> "$GITHUB_ENV"
+
+      - name: Archive and export signed IPA
+        if: env.HAS_SIGNING == 'true'
+        run: |
+          set -o pipefail
+          if [ "$EXPORT_METHOD" = "development" ]; then IDENTITY="Apple Development"; else IDENTITY="Apple Distribution"; fi
+          xcodebuild -project CountryClub.xcodeproj -scheme CountryClub -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/CountryClub.xcarchive" \
+            CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGN_IDENTITY="$IDENTITY" \
+            PROVISIONING_PROFILE_SPECIFIER="$PP_NAME" CURRENT_PROJECT_VERSION="$BUILD_NUMBER" archive | tee archive.log | grep -E "error:|ARCHIVE" || true
+          test -d "$RUNNER_TEMP/CountryClub.xcarchive" || { tail -80 archive.log; exit 1; }
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>$EXPORT_METHOD</string>
+            <key>teamID</key><string>$TEAM_ID</string>
+            <key>signingStyle</key><string>manual</string>
+            <key>signingCertificate</key><string>$IDENTITY</string>
+            <key>provisioningProfiles</key><dict><key>$BUNDLE_ID</key><string>$PP_NAME</string></dict>
+            <key>uploadSymbols</key><true/>
+          </dict></plist>
+          EOF
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/CountryClub.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" -exportPath out/signed
+          mv out/signed/*.ipa "out/signed/CountryClub-$EXPORT_METHOD-$BUILD_NUMBER.ipa"
+          ls -la out/signed
+
+      - name: Upload signed IPA
+        if: env.HAS_SIGNING == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: CountryClub-signed-ipa
+          path: ios/out/signed/*.ipa
+          retention-days: 30
+
+      # ---------- 3) TestFlight: only with App Store Connect API key + app-store method ----------
+      - name: Upload to TestFlight
+        if: env.HAS_SIGNING == 'true' && env.HAS_TESTFLIGHT == 'true' && env.EXPORT_METHOD == 'app-store'
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          mkdir -p "$HOME/.appstoreconnect/private_keys"
+          printf '%s' "$ASC_KEY_P8" > "$HOME/.appstoreconnect/private_keys/AuthKey_$ASC_KEY_ID.p8"
+          xcrun altool --upload-app -f out/signed/*.ipa -t ios --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"
+
+      - name: Clean up keychain
+        if: always() && env.HAS_SIGNING == 'true'
+        run: security delete-keychain "$KC" || true
